@@ -1,0 +1,240 @@
+{
+  "info": {
+    "name": "Fake News Detection API",
+    "description": "API endpoints for fake news detection with Google Fact Check integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["health"]
+        },
+        "description": "Check if the API is running"
+      }
+    },
+    {
+      "name": "Analyze Text",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"BREAKING NEWS! Scientists discover shocking miracle cure that doctors don't want you to know about! Click here before it's deleted!\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/analyze",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "analyze"]
+        },
+        "description": "Analyze direct text for fake news indicators"
+      }
+    },
+    {
+      "name": "Analyze URL",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"https://www.bbc.com/news/world\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/analyze",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "analyze"]
+        },
+        "description": "Extract and analyze text from a URL"
+      }
+    },
+    {
+      "name": "Analyze Image (OCR)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"image\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUA...\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/analyze",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "analyze"]
+        },
+        "description": "Extract text from image using OCR and analyze"
+      }
+    },
+    {
+      "name": "Fact Check - COVID Vaccines",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"COVID-19 vaccines contain microchips\",\n  \"language\": \"en\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/fact-check",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "fact-check"]
+        },
+        "description": "Check facts about COVID-19 vaccine claims"
+      }
+    },
+    {
+      "name": "Fact Check - Climate Change",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"Climate change is a hoax\",\n  \"language\": \"en\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/fact-check",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "fact-check"]
+        },
+        "description": "Check facts about climate change claims"
+      }
+    },
+    {
+      "name": "Fact Check - 5G Conspiracy",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"5G towers cause coronavirus\",\n  \"language\": \"en\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/fact-check",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "fact-check"]
+        },
+        "description": "Check facts about 5G conspiracy theories"
+      }
+    },
+    {
+      "name": "Search Evidence - Supporting/Contradicting",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"claim\": \"Earth is flat\",\n  \"max_results\": 10\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/evidence/search",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "evidence", "search"]
+        },
+        "description": "Search for supporting or contradicting evidence"
+      }
+    },
+    {
+      "name": "Credible News Example",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"According to a study published in Nature, researchers at MIT have developed a new carbon capture method. The peer-reviewed research shows promising results. Dr. Smith, lead author, states further testing is needed before practical applications.\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/analyze",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "analyze"]
+        },
+        "description": "Example of credible news with proper citations"
+      }
+    },
+    {
+      "name": "Suspicious Clickbait Example",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"YOU WON'T BELIEVE THIS!!! Doctors HATE this one simple trick! SHOCKING weight loss secret the government doesn't want you to know! Share before deleted!!!\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/analyze",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "analyze"]
+        },
+        "description": "Example of obvious fake news/clickbait"
+      }
+    }
+  ]
+}
